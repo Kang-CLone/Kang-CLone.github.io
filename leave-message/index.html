@@ -1,0 +1,137 @@
+
+---
+
+# 2. Halaman HTML untuk fitur "Tinggalkan Pesan Anda"
+
+Buat folder `leave-message` di repositori GitHub Pages Anda (`yourusername.github.io`), lalu buat file `index.html` dengan isi berikut:
+
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tinggalkan Pesan untuk Kang Clone</title>
+  <style>
+    body {
+      background-color: #0f111a;
+      color: #00ff88;
+      font-family: 'Fira Code', monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+    h1 {
+      margin-bottom: 1rem;
+    }
+    form {
+      background: #111827;
+      padding: 1.5rem;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 0 10px #00ff88aa;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      border: none;
+      border-radius: 4px;
+      font-family: 'Fira Code', monospace;
+      font-size: 1rem;
+      background-color: #222b3a;
+      color: #00ff88;
+    }
+    input::placeholder, textarea::placeholder {
+      color: #55ffaa;
+    }
+    button {
+      background-color: #00ff88;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-weight: bold;
+      color: #0f111a;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #00cc6a;
+    }
+    .message-list {
+      margin-top: 2rem;
+      width: 100%;
+      max-width: 400px;
+    }
+    .message-item {
+      background: #222b3a;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      white-space: pre-wrap;
+      box-shadow: inset 0 0 5px #00ff88aa;
+    }
+  </style>
+</head>
+<body>
+  <h1>💬 Tinggalkan Pesan untuk Kang Clone</h1>
+  <form id="messageForm">
+    <label for="name">Nama Anda</label>
+    <input type="text" id="name" name="name" placeholder="Nama Anda" required />
+    <label for="message">Pesan Anda</label>
+    <textarea id="message" name="message" rows="4" placeholder="Tulis pesan Anda di sini..." required></textarea>
+    <button type="submit">Kirim Pesan</button>
+  </form>
+
+  <div class="message-list" id="messageList">
+    <h2>Pesan Terbaru</h2>
+    <!-- Pesan akan muncul di sini -->
+  </div>
+
+  <script>
+    // Simulasi penyimpanan pesan di localStorage (karena tanpa backend)
+    const form = document.getElementById('messageForm');
+    const messageList = document.getElementById('messageList');
+
+    function loadMessages() {
+      const messages = JSON.parse(localStorage.getItem('kangCloneMessages') || '[]');
+      messageList.innerHTML = '<h2>Pesan Terbaru</h2>';
+      if (messages.length === 0) {
+        messageList.innerHTML += '<p>Belum ada pesan.</p>';
+        return;
+      }
+      messages.slice().reverse().forEach(msg => {
+        const div = document.createElement('div');
+        div.className = 'message-item';
+        div.textContent = `${msg.name} berkata:\n${msg.message}`;
+        messageList.appendChild(div);
+      });
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const message = form.message.value.trim();
+      if (!name || !message) return alert('Mohon isi nama dan pesan.');
+
+      const messages = JSON.parse(localStorage.getItem('kangCloneMessages') || '[]');
+      messages.push({ name, message });
+      localStorage.setItem('kangCloneMessages', JSON.stringify(messages));
+
+      form.reset();
+      loadMessages();
+      alert('Terima kasih sudah meninggalkan pesan!');
+    });
+
+    loadMessages();
+  </script>
+</body>
+</html>
